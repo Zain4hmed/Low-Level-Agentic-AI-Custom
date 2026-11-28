@@ -1,0 +1,160 @@
+{
+  "list_files_in_dir": {
+    "description": "List file names and extensions in a directory",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dir_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dir_path"
+      ],
+      "type": "object"
+    }
+  },
+  "create_empty_file": {
+    "description": "Create an empty file with given name in specified directory",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "dir_path": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dir_path",
+        "filename"
+      ],
+      "type": "object"
+    }
+  },
+  "write_text_to_file": {
+    "description": "Write specified text content to a file in a given directory",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "dir_path": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "dir_path",
+        "filename"
+      ],
+      "type": "object"
+    }
+  },
+  "read_text_from_file": {
+    "description": "Read text content from a file",
+    "parameters": {
+      "properties": {
+        "file_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_path"
+      ],
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "copy_file": {
+    "description": "Copy a file from source to destination",
+    "parameters": {
+      "properties": {
+        "dest_path": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dest_path",
+        "source_path"
+      ],
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "copy_file_with_new_name": {
+    "description": "Copy a file to a new destination path, allowing rename",
+    "parameters": {
+      "properties": {
+        "dest_path": {
+          "type": "string"
+        },
+        "source_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dest_path",
+        "source_path"
+      ],
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "schedule_shutdown": {
+    "description": "Schedule a PC shutdown after a specified delay.",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "delay_seconds": {
+          "description": "Number of seconds to wait before shutting down the PC.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "delay_seconds"
+      ],
+      "type": "object"
+    }
+  },
+  "fill_html_form": {
+    "description": "Inspect a form at runtime and fill standard fields using a local profile and explicitly mapped files. Leaves submission to the user.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "form_url": {
+          "type": "string",
+          "description": "Use CURRENT_TAB to fill the focused tab in Chrome opened with remote debugging; otherwise use an http(s) URL or file URL to open a new page"
+        },
+        "profile_path": {
+          "type": "string",
+          "description": "Local path to the form profile JSON"
+        }
+      },
+      "required": ["form_url", "profile_path"]
+    }
+  },
+  "navigate_current_tab": {
+    "description": "Open a web URL in the focused tab of the user's debugging-enabled Chromium browser; does not submit forms or apply to anything.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Complete http:// or https:// URL to open"
+        }
+      },
+      "required": ["url"]
+    }
+  }
+}

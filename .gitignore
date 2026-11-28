@@ -1,0 +1,6 @@
+.venv/
+.env
+form_profile.json
+chrome-agent-profile/
+__pycache__/
+*.py[cod]
